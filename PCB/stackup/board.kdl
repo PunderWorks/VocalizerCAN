@@ -1,0 +1,404 @@
+// VocalizerShield electrical design: a Teensy 4.1 shield for the HCR R2-D2 vocalizer.
+//
+// The Teensy Audio Shield's SGTL5000 codec circuit, line out only, followed by a DRV632 2 Vrms
+// ground-referenced line driver to a 3.5 mm stereo jack and a JST-XH header; CAN on the
+// Teensy's CAN3 through a TCAN334G (PunderWorks CAN bus standard); Serial1 and Serial3 with a
+// 3.3 V / 5 V level jumper each; I2C at 3.3 V; 5 V in on a WAGO terminal. Requirements, decisions and the
+// DC bias numbers are in ../README.md.
+use "@stackup/passives"
+use "@stackup/bus/can/tcan334g"
+use "@stackup/discrete/fet/bss138"
+use "@stackup/connector/header"
+use "@stackup/connector/jumper"
+use "@stackup/connector/terminal-block"
+use "@stackup/mechanical"
+use "./parts.kdl"
+
+// Purchasing: one part number per value (stock checked 2026-11-16).
+mpn "CC0603KRX7R9BB104" manufacturer="YAGEO" kind=capacitor value="100nF" rated_voltage="50V" {
+    catalog lcsc="C14663"
+}
+mpn "CL10A105KB8NNNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="1µF" rated_voltage="50V" {
+    catalog lcsc="C15849"
+}
+// 0805 X7R 25 V: used for the line-out coupling caps (about 1.6 V DC across them, so little
+// DC-bias loss) and the codec supplies.
+mpn "CL21B225KAFNNNE" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="2.2µF" rated_voltage="25V" {
+    catalog lcsc="C19110"
+}
+mpn "CL21A106KAYNNNE" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="10µF" rated_voltage="25V" {
+    catalog lcsc="C15850"
+}
+mpn "CL10C220JB8NNNC" manufacturer="Samsung Electro-Mechanics" kind=capacitor value="22pF" rated_voltage="50V" {
+    catalog lcsc="C1653"
+}
+mpn "CC0603JRNPO9BN181" manufacturer="YAGEO" kind=capacitor value="180pF" rated_voltage="50V" {
+    catalog lcsc="C107041"
+}
+mpn "0603WAF1000T5E" manufacturer="UNI-ROYAL" kind=resistor value="100Ω" {
+    catalog lcsc="C22775"
+}
+mpn "0805W8F1200T5E" manufacturer="UNI-ROYAL" kind=resistor value="120Ω" {
+    catalog lcsc="C17437"
+}
+mpn "0603WAF2201T5E" manufacturer="UNI-ROYAL" kind=resistor value="2.2kΩ" {
+    catalog lcsc="C4190"
+}
+mpn "0603WAF4701T5E" manufacturer="UNI-ROYAL" kind=resistor value="4.7kΩ" {
+    catalog lcsc="C23162"
+}
+mpn "0603WAF1002T5E" manufacturer="UNI-ROYAL" kind=resistor value="10kΩ" {
+    catalog lcsc="C25804"
+}
+mpn "0603WAF1502T5E" manufacturer="UNI-ROYAL" kind=resistor value="15kΩ" {
+    catalog lcsc="C22809"
+}
+mpn "0603WAF3002T5E" manufacturer="UNI-ROYAL" kind=resistor value="30kΩ" {
+    catalog lcsc="C22984"
+}
+mpn "0603WAF4302T5E" manufacturer="UNI-ROYAL" kind=resistor value="43kΩ" {
+    catalog lcsc="C23172"
+}
+
+design vocalizer_shield {
+    stock { packages imperial="0603" }
+
+    match placement {
+        when kind=capacitor
+        when value="100nF"
+        set mpn="CC0603KRX7R9BB104"
+    }
+    match placement {
+        when kind=capacitor
+        when value="1µF"
+        set mpn="CL10A105KB8NNNC"
+    }
+    match placement {
+        when kind=capacitor
+        when value="2.2µF"
+        set mpn="CL21B225KAFNNNE"
+    }
+    match placement {
+        when kind=capacitor
+        when value="10µF"
+        set mpn="CL21A106KAYNNNE"
+    }
+    match placement {
+        when kind=capacitor
+        when value="22pF"
+        set mpn="CL10C220JB8NNNC"
+    }
+    match placement {
+        when kind=capacitor
+        when value="180pF"
+        set mpn="CC0603JRNPO9BN181"
+    }
+    match placement {
+        when kind=resistor
+        when value="100Ω"
+        set mpn="0603WAF1000T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="120Ω"
+        set mpn="0805W8F1200T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="2.2kΩ"
+        set mpn="0603WAF2201T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="4.7kΩ"
+        set mpn="0603WAF4701T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="10kΩ"
+        set mpn="0603WAF1002T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="15kΩ"
+        set mpn="0603WAF1502T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="30kΩ"
+        set mpn="0603WAF3002T5E"
+    }
+    match placement {
+        when kind=resistor
+        when value="43kΩ"
+        set mpn="0603WAF4302T5E"
+    }
+
+    // ── Teensy 4.1 ───────────────────────────────────────────────────────────────────────
+    // Two 1x24 sockets, 15.24 mm apart in layout. Socket B carries the power ports.
+    place teensy41-socket-a J_TEENSY_A hand=#true note="Teensy 4.1 socket: GND, 0-12, 3.3V, 24-32"
+    place teensy41-socket-b J_TEENSY_B hand=#true note="Teensy 4.1 socket: VIN, GND, 3.3V, 23-13, GND, 41-33"
+    circuit J_TEENSY_B.v3v3.rail J_TEENSY_A.P3V3
+    set J_TEENSY_B.v3v3.rail net.name "+3V3"
+    set J_TEENSY_B.vin.rail net.name "VIN"
+
+    // ── Power ────────────────────────────────────────────────────────────────────────────
+    // 5 V in on a WAGO terminal, through D_IN onto the Teensy's VIN. D_IN is the
+    // reverse-polarity protection and stops USB (VUSB is joined to VIN on an unmodified
+    // Teensy) from feeding the terminal. It does not stop the terminal feeding a connected
+    // computer's VBUS when 5 V in less D_IN's drop is above it; see ../README.md.
+    place wago-2601-1102 J_PWR hand=#true value="WAGO 2601-1102" note="5 V in: pin 1 +5V, pin 2 GND"
+    set J_PWR.1 net.voltage min="4.75V" max="5.25V"   // 5 V ±5 %, the stated input
+    place ss14 D_IN
+    circuit J_PWR.1 D_IN J_TEENSY_B.vin.rail name="+5V_IN"
+    // VIN is the higher of 5 V in less D_IN (≤ 0.55 V at 1 A, MDD SS14; this board draws
+    // < 0.3 A) and USB VBUS (4.4-5.25 V at the device). Bounds: 4.75 - 0.55 to 5.25 V.
+    set J_TEENSY_B.vin.rail net.voltage min="4.2V" max="5.25V"
+    place decouple C_VIN node=J_TEENSY_B.vin.rail rail=J_TEENSY_B.vin value="10µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" note="VIN bulk, beside the terminal"
+
+    // ── SGTL5000 codec (as on PJRC's Audio Shield Rev D2) ────────────────────────────────
+    // VDDA and VDDIO from the Teensy's 3.3 V through FB_CODEC; VDDD at 1.8 V from U_VDDD.
+    place sgtl5000 codec vddd=U_VDDD.out \
+        bom_value="SGTL5000 (SGTL5000XNLA3 tray equiv OK)" \
+        note="SGTL5000XNLA3 (tray) is an approved exact equivalent for SGTL5000XNLA3R2 (reel)"
+    place ferrite-600r FB_CODEC
+    circuit J_TEENSY_B.v3v3.rail FB_CODEC codec.VDDA codec.VDDIO
+    set codec.VDDA net.name "+3V3_CODEC"
+    // FB_CODEC passes the Teensy's 3.3 V through (its DC resistance drops a few mV at these
+    // currents), so the codec's supply carries the Teensy rail's voltage.
+    set codec.VDDA net.voltage "3.3V" tolerance="3%"
+    place decouple C_CODEC_3V3 node=J_TEENSY_B.v3v3.rail rail=J_TEENSY_B.v3v3 value="2.2µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" note="ahead of FB_CODEC, as on the Audio Shield"
+    place decouple C_VDDA_BULK node=codec.VDDA rail=codec.vdda value="2.2µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=codec.VDDA
+    place decouple C_VDDA node=codec.VDDA rail=codec.vdda value="100nF" anchor=codec.VDDA
+    place decouple C_VDDIO node=codec.VDDIO rail=codec.vddio value="100nF" anchor=codec.VDDIO
+
+    place ap7313-18 U_VDDD in=J_TEENSY_B.v3v3
+    place decouple C_VDDD_IN node=U_VDDD.IN rail=U_VDDD.in value="2.2µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_VDDD.IN
+    place decouple C_VDDD_OUT node=U_VDDD.OUT rail=U_VDDD.out value="2.2µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" anchor=U_VDDD.OUT
+    place decouple C_VDDD node=codec.VDDD rail=codec.vddd value="100nF" anchor=codec.VDDD
+    set U_VDDD.out.rail net.name "+1V8_VDDD"
+
+    // VAG: the DAC reference filter cap. The datasheet's typical application uses 0.1 µF
+    // (p. 59); the Audio Shield uses 0.15 µF.
+    place bypass C_VAG node=codec.VAG rail=codec.vdda value="100nF" anchor=codec.VAG
+
+    // I2S1 and the control I2C, wired as on the Audio Shield. MCLK has the shield's 100 Ω
+    // series resistor, placed by the codec: the ~24 mm run is too short for its position to matter.
+    place resistor R_MCLK value="100Ω" intent=series note="MCLK series termination"
+    circuit J_TEENSY_B.D23 R_MCLK codec.SYS_MCLK name="I2S_MCLK"
+    circuit J_TEENSY_B.D21 codec.I2S_SCLK name="I2S_BCLK"
+    circuit J_TEENSY_B.D20 codec.I2S_LRCLK name="I2S_LRCLK"
+    circuit J_TEENSY_A.D7 codec.I2S_DIN name="I2S_TX"
+    circuit codec.I2S_DOUT J_TEENSY_A.D8 name="I2S_RX"
+    circuit J_TEENSY_B.D18 codec.CTRL_DATA J_I2C.3 name="I2C_SDA"
+    circuit J_TEENSY_B.D19 codec.CTRL_CLK J_I2C.4 name="I2C_SCL"
+    place pull-up R_SDA node=codec.CTRL_DATA rail=J_TEENSY_B.v3v3 value="2.2kΩ"
+    place pull-up R_SCL node=codec.CTRL_CLK rail=J_TEENSY_B.v3v3 value="2.2kΩ"
+
+    // Line out only. HP_VGND must never reach GND (Table 1), so it and the other unused
+    // analog pins are left open.
+    nc codec.HP_L codec.HP_R codec.HP_VGND note="headphone output not used"
+    nc codec.LINEIN_L codec.LINEIN_R codec.MIC codec.MIC_BIAS note="no line or mic input on this board"
+
+    // ── DRV632 line driver ───────────────────────────────────────────────────────────────
+    // Each channel is the datasheet's inverting multiple-feedback filter (Figure 8): gain
+    // -R2/R1 = -30k/15k = -2, second-order low-pass. R1-R3 and C2 are TI's values (10.2.2.2);
+    // C1 is 22 pF instead of 47 pF, which raises Q from 0.44 to 0.65 and the corner from 48 to
+    // 70 kHz: TI's values are -1.9 dB at 20 kHz, these -0.15 dB (scripts/spice/line_filter.py).
+    // C1 and C2 are C0G. The coupling cap blocks the
+    // codec's VAG bias (about 1.6 V); with R1 it sets a 4.8 Hz high-pass. R1 (15 kΩ) is also the
+    // codec's line-out load (≥ 10 kΩ, SGTL5000 p. 6).
+    place drv632 U_LINE
+    place ferrite-600r FB_LINE
+    circuit J_TEENSY_B.v3v3.rail FB_LINE U_LINE.VDD
+    set U_LINE.VDD net.name "+3V3_LINE"
+    set U_LINE.VDD net.voltage "3.3V" tolerance="3%"
+    place decouple C_LINE_VDD node=U_LINE.VDD rail=U_LINE.vdd value="1µF" anchor=U_LINE.VDD
+    place decouple C_LINE_BULK node=U_LINE.VDD rail=U_LINE.vdd value="10µF" \
+        footprint="Capacitor_SMD:C_0805_2012Metric" note="low-frequency filtering (9.3.3)"
+    place capacitor C_LINE_FLY value="1µF" note="charge-pump flying cap, CP to CN"
+    circuit U_LINE.CP C_LINE_FLY U_LINE.CN
+    place decouple C_LINE_VSS node=U_LINE.VSS rail=U_LINE.vdd value="1µF" anchor=U_LINE.VSS \
+        note="charge-pump output (VSS, about -3.3 V)"
+    nc U_LINE.UVP note="UVP unused: internal pull-up (pin table)"
+
+    // Left channel.
+    place capacitor C_INL value="2.2µF" footprint="Capacitor_SMD:C_0805_2012Metric" intent=series \
+        note="line-out coupling"
+    place resistor R1_L value="15kΩ"
+    place resistor R2_L value="30kΩ" note="feedback, sets gain"
+    place resistor R3_L value="43kΩ"
+    place capacitor C1_L value="22pF" note="C0G"
+    place capacitor C2_L value="180pF" note="C0G"
+    circuit codec.LINEOUT_L C_INL R1_L name="LINEOUT_L"
+    circuit R1_L R2_L U_LINE.OUTL
+    set R2_L.A net.name "FILT_L"
+    set R1_L.A net.name "DRV_INL"
+    circuit R1_L R3_L U_LINE.INL_N
+    circuit R1_L C2_L U_LINE.GND
+    circuit U_LINE.INL_N C1_L U_LINE.OUTL
+    circuit U_LINE.INL_P U_LINE.GND
+    set U_LINE.INL_N net.name "INL_N"
+    set U_LINE.OUTL net.name "LINE_L"
+
+    // Right channel.
+    place capacitor C_INR value="2.2µF" footprint="Capacitor_SMD:C_0805_2012Metric" intent=series \
+        note="line-out coupling"
+    place resistor R1_R value="15kΩ"
+    place resistor R2_R value="30kΩ" note="feedback, sets gain"
+    place resistor R3_R value="43kΩ"
+    place capacitor C1_R value="22pF" note="C0G"
+    place capacitor C2_R value="180pF" note="C0G"
+    circuit codec.LINEOUT_R C_INR R1_R name="LINEOUT_R"
+    circuit R1_R R2_R U_LINE.OUTR
+    set R2_R.A net.name "FILT_R"
+    set R1_R.A net.name "DRV_INR"
+    circuit R1_R R3_R U_LINE.INR_N
+    circuit R1_R C2_R U_LINE.GND
+    circuit U_LINE.INR_N C1_R U_LINE.OUTR
+    circuit U_LINE.INR_P U_LINE.GND
+    set U_LINE.INR_N net.name "INR_N"
+    set U_LINE.OUTR net.name "LINE_R"
+
+    // Mute (active low) on Teensy pin 34, which the HCR vocalizer drives high once start-up
+    // is complete. R_MUTE holds the driver muted until then, so the codec's power-up never
+    // reaches the output. 10 kΩ, not 100 kΩ, so the pad keeper on the i.MX RT pin can't hold
+    // it high before the vocalizer starts.
+    place pull-down R_MUTE node=U_LINE.MUTE rail=U_LINE.vdd value="10kΩ"
+    circuit J_TEENSY_B.D34 U_LINE.MUTE name="LINE_MUTE_N"
+
+    // Outputs: the 3.5 mm jack (PJ-327A, as on the original; tip left, ring right) and a JST-XH header (1 L, 2 GND, 3 R).
+    place pj-327a J_LINE
+    nc J_LINE.TIP_SW note="tip switch (plug detect) not used"
+    place jst-xh-3 J_LINE_HDR hand=#true note="line out: 1 L, 2 GND, 3 R"
+    circuit U_LINE.OUTL J_LINE.TIP J_LINE_HDR.1
+    circuit U_LINE.OUTR J_LINE.RING J_LINE_HDR.3
+
+    // ── CAN (CAN3) ───────────────────────────────────────────────────────────────────────
+    // Classic CAN 2.0 on the bus for now (PunderWorks standard); the hardware stays FD-capable.
+    // CAN3 is the Teensy 4.1's FD-capable port: CRX3 pin 30, CTX3 pin 31 (pinout card). STB
+    // and SHDN are left to the TCAN334G's internal pull-downs: normal mode always.
+    place tcan334g U_CAN footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" lcsc=C189939 \
+        vcc=J_TEENSY_B.v3v3
+    nc U_CAN.STB U_CAN.SHDN note="internal pull-downs hold normal mode (TCAN334 Table 4-1)"
+    circuit J_TEENSY_A.D31 U_CAN.TXD name="CAN_TX"
+    circuit U_CAN.RXD J_TEENSY_A.D30 name="CAN_RX"
+
+    // PunderWorks CAN bus standard (reference design DroidPowerSense v1): two 3-pin JST-XH in
+    // parallel for daisy-chaining, 1 CAN_GND, 2 CANL, 3 CANH; no power on the CAN connector.
+    // CAN_GND passes straight from J_CAN1 to J_CAN2 so the bus ground daisy-chains, and reaches
+    // this board's GND only through F_CAN_GND, so it can never carry a load's return current (if
+    // this board's power ground comes off with a CAN cable still connected, the PTC limits it).
+    // The CAN_GND wire is optional for the builder; the pin is always on the board.
+    place jst-xh-3 J_CAN1 hand=#true note="CAN in: 1 CAN_GND, 2 CANL, 3 CANH"
+    place jst-xh-3 J_CAN2 hand=#true note="CAN out (daisy chain): 1 CAN_GND, 2 CANL, 3 CANH"
+    circuit U_CAN.CANH J_CAN1.3 J_CAN2.3 name="CANH"
+    circuit U_CAN.CANL J_CAN1.2 J_CAN2.2 name="CANL"
+    place ptc-mf-nsmf020x F_CAN_GND note="CAN bus ground to board GND (PTC limits fault current)"
+    circuit J_CAN1.1 J_CAN2.1 F_CAN_GND.1 name="CAN_GND"
+
+    // Termination: fit the shunt on J_TERM when this node is at an end of the bus.
+    place resistor R_TERM value="120Ω" footprint="Resistor_SMD:R_0805_2012Metric" \
+        note="bus terminator; 0805 for dissipation margin"
+    place jumper J_TERM footprint="Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-02P" lcsc=C492401 hand=#true value="TERM"
+    circuit U_CAN.CANH R_TERM J_TERM U_CAN.CANL
+
+    // ── Serial1 and Serial3 ──────────────────────────────────────────────────────────────
+    // Each port: a JST-XH (1 GND, 2 RX into this board, 3 TX out), a jumper choosing its logic
+    // level (shunt 1-2 = 3.3 V, 2-3 = 5 V from VIN), and a BSS138 shifter on each line: gate
+    // at 3.3 V, source on the Teensy side with a 10 kΩ pull-up to 3.3 V, drain on the
+    // connector with a 4.7 kΩ pull-up to the chosen level. The Teensy's pins are never above
+    // 3.3 V, and with the Teensy unpowered each FET is off and its body diode blocks the
+    // connector. A shunt must be fitted: without one the connector lines have no pull-up.
+
+    // Serial1: RX1 pin 0, TX1 pin 1.
+    place jst-xh-3 J_SER1 hand=#true note="Serial1: 1 GND, 2 RX (in), 3 TX (out)"
+    place conn-1x3 J_VIO1 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | VIO1 | 5V"
+    circuit J_TEENSY_B.v3v3.rail J_VIO1.1
+    circuit J_VIO1.3 J_TEENSY_B.vin.rail
+    set J_VIO1.2 net.name "SER1_VIO"
+
+    place bss138 Q_TX1 footprint="Package_TO_SOT_SMD:SOT-23" manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_TX1_LV node=J_TEENSY_A.D1 rail=J_TEENSY_B.v3v3 value="10kΩ"
+    place resistor R_TX1_HV value="4.7kΩ" intent=pull-up
+    circuit J_TEENSY_B.v3v3.rail Q_TX1.GATE
+    circuit J_TEENSY_A.D1 Q_TX1.SOURCE name="SER1_TX_3V3"
+    circuit Q_TX1.DRAIN J_SER1.3 name="SER1_TX"
+    circuit J_VIO1.2 R_TX1_HV J_SER1.3
+
+    place bss138 Q_RX1 footprint="Package_TO_SOT_SMD:SOT-23" manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_RX1_LV node=J_TEENSY_A.D0 rail=J_TEENSY_B.v3v3 value="10kΩ"
+    place resistor R_RX1_HV value="4.7kΩ" intent=pull-up
+    circuit J_TEENSY_B.v3v3.rail Q_RX1.GATE
+    circuit J_SER1.2 Q_RX1.DRAIN name="SER1_RX"
+    circuit Q_RX1.SOURCE J_TEENSY_A.D0 name="SER1_RX_3V3"
+    circuit J_VIO1.2 R_RX1_HV J_SER1.2
+
+    // Serial3: RX3 pin 15, TX3 pin 14.
+    place jst-xh-3 J_SER3 hand=#true note="Serial3: 1 GND, 2 RX (in), 3 TX (out)"
+    place conn-1x3 J_VIO3 footprint="Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical" \
+        manufacturer=XFCN mpn="PZ254V-11-03P" lcsc=C2937625 hand=#true value="3V3 | VIO3 | 5V"
+    circuit J_TEENSY_B.v3v3.rail J_VIO3.1
+    circuit J_VIO3.3 J_TEENSY_B.vin.rail
+    set J_VIO3.2 net.name "SER3_VIO"
+
+    place bss138 Q_TX3 footprint="Package_TO_SOT_SMD:SOT-23" manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_TX3_LV node=J_TEENSY_B.D14 rail=J_TEENSY_B.v3v3 value="10kΩ"
+    place resistor R_TX3_HV value="4.7kΩ" intent=pull-up
+    circuit J_TEENSY_B.v3v3.rail Q_TX3.GATE
+    circuit J_TEENSY_B.D14 Q_TX3.SOURCE name="SER3_TX_3V3"
+    circuit Q_TX3.DRAIN J_SER3.3 name="SER3_TX"
+    circuit J_VIO3.2 R_TX3_HV J_SER3.3
+
+    place bss138 Q_RX3 footprint="Package_TO_SOT_SMD:SOT-23" manufacturer=onsemi mpn=BSS138 lcsc=C52895
+    place pull-up R_RX3_LV node=J_TEENSY_B.D15 rail=J_TEENSY_B.v3v3 value="10kΩ"
+    place resistor R_RX3_HV value="4.7kΩ" intent=pull-up
+    circuit J_TEENSY_B.v3v3.rail Q_RX3.GATE
+    circuit J_SER3.2 Q_RX3.DRAIN name="SER3_RX"
+    circuit Q_RX3.SOURCE J_TEENSY_B.D15 name="SER3_RX_3V3"
+    circuit J_VIO3.2 R_RX3_HV J_SER3.2
+
+    // ── I2C (Wire, pins 18/19) ───────────────────────────────────────────────────────────
+    // The codec's bus, at 3.3 V, in Qwiic pin order: 1 GND, 2 3.3V, 3 SDA, 4 SCL. The codec
+    // answers at 0x0A, so the vocalizer's DeviceID must not be 0x0A.
+    place jst-xh-4 J_I2C hand=#true note="I2C: 1 GND, 2 3.3V, 3 SDA, 4 SCL"
+    circuit J_TEENSY_B.v3v3.rail J_I2C.2
+
+    // M3 mounting holes, unplated.
+    place mounting-hole H1 package=m3 footprint="MountingHole:MountingHole_3.2mm_M3"
+    place mounting-hole H2 package=m3 footprint="MountingHole:MountingHole_3.2mm_M3"
+    place mounting-hole H3 package=m3 footprint="MountingHole:MountingHole_3.2mm_M3"
+    place mounting-hole H4 package=m3 footprint="MountingHole:MountingHole_3.2mm_M3"
+
+    // ── Ground ───────────────────────────────────────────────────────────────────────────
+    circuit J_TEENSY_B.vin.gnd J_TEENSY_A.GND J_PWR.2 codec.GND U_LINE.GND U_CAN.GND \
+        J_LINE.SLEEVE J_LINE_HDR.2 J_SER1.1 J_SER3.1 J_I2C.1 F_CAN_GND.2 name="GND"
+
+    // ── Spares ───────────────────────────────────────────────────────────────────────────
+    // Teensy pins this board doesn't use. Pin 13 is the Teensy's own LED (speaking);
+    // 16/17 (Serial4, Wire1), 24/25 (Wire2), and 28/29 (Serial7) are alternate Teensy
+    // interfaces this board doesn't bring out.
+    nc J_TEENSY_A.D2 J_TEENSY_A.D3 J_TEENSY_A.D4 J_TEENSY_A.D5 J_TEENSY_A.D6 \
+        J_TEENSY_A.D9 J_TEENSY_A.D10 J_TEENSY_A.D11 J_TEENSY_A.D12 \
+        J_TEENSY_A.D24 J_TEENSY_A.D25 J_TEENSY_A.D26 J_TEENSY_A.D27 J_TEENSY_A.D28 \
+        J_TEENSY_A.D29 J_TEENSY_A.D32 note="spare"
+    nc J_TEENSY_B.D13 J_TEENSY_B.D16 J_TEENSY_B.D17 J_TEENSY_B.D22 J_TEENSY_B.D33 \
+        J_TEENSY_B.D35 J_TEENSY_B.D36 J_TEENSY_B.D37 J_TEENSY_B.D38 J_TEENSY_B.D39 \
+        J_TEENSY_B.D40 J_TEENSY_B.D41 note="spare"
+
+    // ── Loose parts (BOM only) ───────────────────────────────────────────────────────────
+    // Ordered with the board, fitted by hand, not placed by the assembler. Without a shunt on
+    // J_VIO1/J_VIO3 the connector-side pull-ups have no supply and that port's TX never goes high.
+    place jumper-shunt SH_VIO1 hand=#true note="For J_VIO1: 1-2 = 3.3 V Serial1, 2-3 = 5 V Serial1"
+    place jumper-shunt SH_VIO3 hand=#true note="For J_VIO3: 1-2 = 3.3 V Serial3, 2-3 = 5 V Serial3"
+    place jumper-shunt SH_TERM hand=#true note="For J_TERM: fit on the boards at the ends of the CAN bus only"
+    place teensy-header HDR_TEENSY_A hand=#true note="Cut to 24 pins; solder to the Teensy's GND/0-12/3.3V/24-32 edge"
+    place teensy-header HDR_TEENSY_B hand=#true note="Cut to 24 pins; solder to the Teensy's VIN/GND/3.3V/23-13 edge"
+}

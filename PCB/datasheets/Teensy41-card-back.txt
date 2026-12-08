@@ -1,0 +1,45 @@
+        Teensy ® 4.1 Features
+                     Special Features and Additional Pins
+                                           47 DAT2           TX5                  PWM
+   On/Off                                  46 DAT3           RX5                  PWM
+ Program                                   45 CMD         SCK2 SCL1               PWM
+     GND                                   3.3V
+     3.3V                                  44 CLK         CS2         SDA1        PWM
+    VBAT                                   GND
+Use 3V coin cell                           43 DAT0        MOSI2                   PWM
+for Date & Time
+& power management
+                       SD Card             42 DAT1        MISO2                   PWM
+           RX8 CS0 48                                     3.3V
+        SCK2    D1 49*                                    54* D3 MISO2 PWM
+       MOSI2    D2 50*                                    53* CLK TX1
+                  GND                                     52* D0  RX1
+                                                                      * Pin is shown twice
+ PWM      SCL1 CS1 51                                     3.3V
+        SCK2    D1 49*                                    54* D3 MISO2 PWM
+       MOSI2    D2 50*                                    53* CLK TX1
+                  GND                                     52* D0  RX1
+  +5V
+  D−
+  D+                                 QSPI Memory      Cut to separate VIN from VUSB,
+  GND
+  GND                                                     if using external power.
+
+                           RX+                         RX−               VUSB
+                           LED                         GND                 D−
+                           TX−                         TX+                 D+
+       USB Host                        Ethernet                      USB Device
+                     For solutions to the most common issues                Teensy 4.1 pins are
+                        and technical support, please visit:                not 5 volt tolerant.
+                                                                            Do not apply more
+                                                                            than 3.3V to any pin,
+                     www.pjrc.com/help                                      except VIN & VUSB.
+
+
+
+    Teensy 4.1 System Requirements:
+     PC computer with Windows 7, 8, 10, 11 or later
+      or Ubuntu Linux 14.04 or later
+      or Macintosh MacOS 10.10 or later
+     USB Micro­B Cable
+

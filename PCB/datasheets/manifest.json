@@ -1,0 +1,103 @@
+{
+  "AP7313": {
+    "fetched": "2026-11-16",
+    "file": "AP7313.pdf",
+    "sha256": "1ef834aad1c7bc4bc71e67fc6a468f62df10f7659a58af665e85d8e51da9244c",
+    "url": "https://www.diodes.com/assets/Datasheets/AP7313.pdf"
+  },
+  "BSS138": {
+    "fetched": "2026-11-05",
+    "file": "BSS138.pdf",
+    "note": "downloaded by hand in a browser (site blocks automated fetches); copied from DroidCANBridge",
+    "sha256": "49616ccb1c7db6415391f12a707d3b26f51e096be3b84a789f4289e9075eb82f",
+    "url": "https://www.onsemi.com/pub/Collateral/BSS138-D.PDF"
+  },
+  "DRV632": {
+    "fetched": "2026-11-16",
+    "file": "DRV632.pdf",
+    "sha256": "de941cb4e72b0539a874b3ccf16a35a9512396b8da94c52cf0b5f9543b463c0d",
+    "url": "https://www.ti.com/lit/ds/symlink/drv632.pdf"
+  },
+  "JST-XH": {
+    "fetched": "2026-11-05",
+    "file": "JST-XH.pdf",
+    "note": "copied from DroidCANBridge",
+    "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90",
+    "url": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+  },
+  "MF-NSMF": {
+    "fetched": "2026-11-18",
+    "file": "MF-NSMF.pdf",
+    "note": "copied from DroidCANBridge",
+    "sha256": "1e98bb9b863b43db0264681e6fd7683c0ecd033b63683fd8e3d7cab3e9c69bcb",
+    "url": "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
+  },
+  "PJ-327A": {
+    "fetched": "2026-11-16",
+    "file": "PJ-327A.pdf",
+    "note": "SHOU HAN PJ-327A 5JJ approval specification (2020-06-24); downloaded by hand from LCSC (site blocks automated fetches)",
+    "sha256": "3e75f3ceb7e97ce49e12590f1a1a210475079d59b7666966c69159be10de057b",
+    "url": "https://www.lcsc.com/product-detail/C668605.html"
+  },
+  "SGTL5000": {
+    "fetched": "2026-11-16",
+    "file": "SGTL5000.pdf",
+    "sha256": "b317d87a637c441a129c209299fd28b43a94c8c0264117b92994705851a26d0d",
+    "url": "https://www.pjrc.com/teensy/SGTL5000.pdf"
+  },
+  "SS14": {
+    "fetched": "2026-11-05",
+    "file": "SS14.pdf",
+    "note": "downloaded by hand in a browser (site blocks automated fetches); copied from DroidCANBridge",
+    "sha256": "1c2e8ca38c0a1afef95e4e329afc215094264244d161999f40765f5ef79d5720",
+    "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
+  },
+  "TCAN334": {
+    "fetched": "2026-11-05",
+    "file": "TCAN334.pdf",
+    "note": "copied from DroidCANBridge",
+    "sha256": "bb89f067e6a7902867bf6b82eaab762167f403ae8464a29ec4f318ab0c71628f",
+    "url": "https://www.ti.com/lit/ds/symlink/tcan334.pdf"
+  },
+  "Teensy-Audio-RevD": {
+    "fetched": "2026-11-16",
+    "file": "Teensy-Audio-RevD.png",
+    "note": "PJRC Audio Adaptor Rev D2 schematic (Teensy 4.x)",
+    "sha256": "e27532334d85a95e9c6cf78cdb5ffc242f670c7c257b37244ebc001289f96274",
+    "url": "https://www.pjrc.com/store/schematic_audio4b.png"
+  },
+  "Teensy41": {
+    "fetched": "2026-11-16",
+    "file": "Teensy41.html",
+    "sha256": "5387bd852ebe480ae742a77a8b08aa3ff5265adc6775ade56cb305fb1733f451",
+    "url": "https://www.pjrc.com/store/teensy41.html"
+  },
+  "Teensy41-card-back": {
+    "fetched": "2026-11-16",
+    "file": "Teensy41-card-back.pdf",
+    "note": "PJRC pinout card",
+    "sha256": "9b258db98f6ef2a4afe21af4820fb599f1362adc1f600536955c3cd4f283c273",
+    "url": "https://www.pjrc.com/teensy/card11b_rev4_web.pdf"
+  },
+  "Teensy41-card-front": {
+    "fetched": "2026-11-16",
+    "file": "Teensy41-card-front.pdf",
+    "note": "PJRC pinout card",
+    "sha256": "d8e8f77658a43eddd3254fcf7c248e200f8a83a398b990382ee1f71f500debf0",
+    "url": "https://www.pjrc.com/teensy/card11a_rev4_web.pdf"
+  },
+  "WAGO-2601": {
+    "fetched": "2026-11-05",
+    "file": "WAGO-2601.pdf",
+    "note": "downloaded by hand in a browser (site blocks automated fetches); copied from DroidCANBridge",
+    "sha256": "e5e8cf18e207ca7cbe5be39d9a525ed1ad7f98477633b2a76ef1691621d0ae80",
+    "url": "https://www.wago.com/global/pcb-terminal-blocks-and-pluggable-connectors/pcb-terminal-block/p/2601-1102"
+  },
+  "YAGEO-CC0603-NP0": {
+    "fetched": "2026-11-17",
+    "file": "YAGEO-CC0603-NP0.pdf",
+    "note": "Downloaded by hand from LCSC's page for C107041 (YAGEO's Product Specification V.21, 2025-03-14)",
+    "sha256": "495287fc811dc714366f2edd3bc974d98d2d80133266a0a73bb01ac01237e3eb",
+    "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0603JRNPO9BN181_C107041.pdf"
+  }
+}

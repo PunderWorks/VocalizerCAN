@@ -1,0 +1,521 @@
+// Parts this board needs that the pinned Stackup library doesn't have. Each pad map follows the
+// manufacturer's pinout drawing (pad N is the datasheet's pin N); sources are cited per part and
+// saved under ../datasheets/.
+
+use "@stackup/passives"
+
+// ── Teensy 4.1 sockets ──────────────────────────────────────────────────────────────────────
+// The Teensy 4.1 plugs into two 1x24 female sockets, 0.6 in (15.24 mm) apart. Each socket is its
+// own placement so the BOM lists the real parts; the pins carry the Teensy's names. Pad 1 of
+// each strip is at the USB end. Pin order from PJRC's Teensy 4.1 pinout card, front
+// (../datasheets/Teensy41-card-front.pdf). Teensy 4.1 pins are not 5 V tolerant (card, back).
+
+// The edge with GND, 0-12, 3.3V and 24-32.
+part teensy41-socket-a {
+    symbol "Connector_Generic:Conn_01x24"
+    reference J
+    value "1x24 female 2.54 mm"
+    description "Teensy 4.1 socket, pins GND/0-12/3.3V/24-32: 1x24 female header, 2.54 mm, vertical, through-hole"
+    datasheet "https://www.pjrc.com/teensy/card11a_rev4_web.pdf"
+    manufacturer Samtec
+    order mpn="SSW-124-01-T-S" mouser="200-SSW12401TS"
+
+    pin GND power_in
+    pin P3V3 power_in symbol="3V3"
+    pin D0 bidirectional
+    pin D1 bidirectional
+    pin D2 bidirectional
+    pin D3 bidirectional
+    pin D4 bidirectional
+    pin D5 bidirectional
+    pin D6 bidirectional
+    pin D7 bidirectional
+    pin D8 bidirectional
+    pin D9 bidirectional
+    pin D10 bidirectional
+    pin D11 bidirectional
+    pin D12 bidirectional
+    pin D24 bidirectional
+    pin D25 bidirectional
+    pin D26 bidirectional
+    pin D27 bidirectional
+    pin D28 bidirectional
+    pin D29 bidirectional
+    pin D30 bidirectional
+    pin D31 bidirectional
+    pin D32 bidirectional
+
+    package socket footprint="Connector_PinSocket_2.54mm:PinSocket_1x24_P2.54mm_Vertical" {
+        pad GND 1
+        pad D0 2
+        pad D1 3
+        pad D2 4
+        pad D3 5
+        pad D4 6
+        pad D5 7
+        pad D6 8
+        pad D7 9
+        pad D8 10
+        pad D9 11
+        pad D10 12
+        pad D11 13
+        pad D12 14
+        pad P3V3 15
+        pad D24 16
+        pad D25 17
+        pad D26 18
+        pad D27 19
+        pad D28 20
+        pad D29 21
+        pad D30 22
+        pad D31 23
+        pad D32 24
+    }
+}
+
+// The edge with VIN, GND, 3.3V, 23-13, GND and 41-33. Carries the Teensy's power ports.
+part teensy41-socket-b {
+    symbol "Connector_Generic:Conn_01x24"
+    reference J
+    value "1x24 female 2.54 mm"
+    description "Teensy 4.1 socket, pins VIN/GND/3.3V/23-13/GND/41-33: 1x24 female header, 2.54 mm, vertical, through-hole"
+    datasheet "https://www.pjrc.com/teensy/card11a_rev4_web.pdf"
+    manufacturer Samtec
+    order mpn="SSW-124-01-T-S" mouser="200-SSW12401TS"
+
+    pin VIN power_in
+    pin GND power_in
+    pin P3V3 power_out symbol="3V3"
+    pin D13 bidirectional
+    pin D14 bidirectional
+    pin D15 bidirectional
+    pin D16 bidirectional
+    pin D17 bidirectional
+    pin D18 bidirectional
+    pin D19 bidirectional
+    pin D20 bidirectional
+    pin D21 bidirectional
+    pin D22 bidirectional
+    pin D23 bidirectional
+    pin D33 bidirectional
+    pin D34 bidirectional
+    pin D35 bidirectional
+    pin D36 bidirectional
+    pin D37 bidirectional
+    pin D38 bidirectional
+    pin D39 bidirectional
+    pin D40 bidirectional
+    pin D41 bidirectional
+
+    package socket footprint="Connector_PinSocket_2.54mm:PinSocket_1x24_P2.54mm_Vertical" {
+        pad VIN 1
+        pad GND 2
+        pad P3V3 3
+        pad D23 4
+        pad D22 5
+        pad D21 6
+        pad D20 7
+        pad D19 8
+        pad D18 9
+        pad D17 10
+        pad D16 11
+        pad D15 12
+        pad D14 13
+        pad D13 14
+        pad GND 15
+        pad D41 16
+        pad D40 17
+        pad D39 18
+        pad D38 19
+        pad D37 20
+        pad D36 21
+        pad D35 22
+        pad D34 23
+        pad D33 24
+    }
+
+    // VIN: 3.6-5.5 V (pinout card). The Teensy itself draws about 100 mA at 600 MHz (PJRC's
+    // Teensy 4.1 page, "Power Consumption"; stated for the 4.0), plus whatever its 3.3 V
+    // regulator supplies to this board.
+    port vin type=power {
+        require net.voltage min="3.6V" max="5.5V"
+        add net.draw "100mA + v3v3.draw"
+        line rail pin=VIN
+        line gnd pin=GND
+    }
+
+    // The Teensy's 3.3 V regulator output. PJRC recommends at most 250 mA of external load
+    // (Teensy 4.1 page, "3.3V Power"). The tolerance is an assumption: PJRC doesn't state one.
+    port v3v3 type=power {
+        set net.voltage "3.3V" tolerance="3%"
+        assert "draw <= 250mA" message="PJRC recommends at most 250 mA from the Teensy's 3.3 V pin; this board draws {draw}"
+        line rail pin=P3V3
+        line gnd pin=GND
+    }
+}
+
+// ── Audio ───────────────────────────────────────────────────────────────────────────────────
+
+// NXP (Freescale) SGTL5000 low-power stereo codec, 20-pin QFN 3 x 3 mm, 0.4 mm pitch
+// (SGTL5000XNLA3R2; the 20-QFN is XNLA3, the 32-QFN XNAA3 per the ordering table, p. 1).
+// Pins from Figure 3 and Table 1 (pp. 3-4); package 98ARE10742D (p. 61): 1.60-1.80 mm exposed
+// pad, which must be soldered to ground. Ratings from Tables 2-3 (p. 5): VDDA and VDDIO
+// 1.62-3.6 V, VDDD 1.1-2.0 V supplied externally (required for new designs, with 0.1 µF to GND,
+// pp. 4 and 59); digital inputs GND-0.3 to VDDIO+0.3 V.
+// HP_VGND is a virtual ground (a DC voltage): never connect it to GND, even unused (Table 1).
+// Note: PJRC's Audio Shield schematic labels pin 14 BCLK and pin 15 LRCLK; the datasheet has
+// pin 14 I2S_LRCLK and pin 15 I2S_SCLK. This follows the datasheet.
+part sgtl5000 {
+    symbol "Audio:SGTL5000XNAA3"
+    reference U
+    value SGTL5000
+    description "Low-power stereo audio codec with headphone amp, I2C control, QFN-20 3x3 mm 0.4 mm pitch"
+    datasheet "https://www.pjrc.com/teensy/SGTL5000.pdf"
+    manufacturer NXP
+    order mpn="SGTL5000XNLA3R2" lcsc=C2651833
+
+    pin HP_R output
+    pin HP_VGND output
+    pin VDDA power_in
+    pin HP_L output
+    pin VAG passive
+    pin LINEOUT_R output
+    pin LINEOUT_L output
+    pin LINEIN_R input
+    pin LINEIN_L input
+    pin MIC input
+    pin MIC_BIAS output
+    pin VDDIO power_in
+    pin SYS_MCLK input
+    pin I2S_LRCLK input
+    pin I2S_SCLK input
+    pin I2S_DOUT output
+    pin I2S_DIN input
+    pin CTRL_DATA bidirectional
+    pin CTRL_CLK input
+    pin VDDD power_in
+    pin GND power_in
+
+    package qfn20 footprint="Package_DFN_QFN:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm" {
+        pad HP_R 1
+        pad HP_VGND 2
+        pad VDDA 3
+        pad HP_L 4
+        pad VAG 5
+        pad LINEOUT_R 6
+        pad LINEOUT_L 7
+        pad LINEIN_R 8
+        pad LINEIN_L 9
+        pad MIC 10
+        pad MIC_BIAS 11
+        pad VDDIO 12
+        pad SYS_MCLK 13
+        pad I2S_LRCLK 14
+        pad I2S_SCLK 15
+        pad I2S_DOUT 16
+        pad I2S_DIN 17
+        pad CTRL_DATA 18
+        pad CTRL_CLK 19
+        pad VDDD 20
+        pad GND 21
+    }
+
+    // The datasheet gives no supply-current table. 20 mA is this board's budget for VDDA and
+    // VDDIO with the headphone amplifier off (an estimate, not a datasheet figure).
+    port vdda type=power {
+        require net.voltage min="1.62V" max="3.6V"
+        add net.draw "15mA"
+        line rail pin=VDDA
+        line gnd pin=GND
+    }
+    port vddio type=power {
+        require net.voltage min="1.62V" max="3.6V"
+        add net.draw "5mA"
+        line rail pin=VDDIO
+        line gnd pin=GND
+    }
+    // VDDD: 1.1-2.0 V; the typical application asks for a supply of at least 11 mA (p. 59).
+    port vddd type=power {
+        require net.voltage min="1.1V" max="2.0V"
+        add net.draw "11mA"
+        line rail pin=VDDD
+        line gnd pin=GND
+    }
+}
+
+// TI DRV632: 2 Vrms DirectPath (ground-referenced) stereo line driver with adjustable gain,
+// 14-pin TSSOP (PW). SLOS681C (../datasheets/DRV632.pdf): pinout and functions p. 4; VDD
+// 3.0-3.6 V (7.3, p. 4); supply current 25 mA max, no load (7.5, p. 5); load ≥ 600 Ω; Mute
+// active low, VIL ≤ 40 % and VIH ≥ 60 % of VDD; UVP has an internal pull-up and is left open
+// when unused (p. 4). Charge pump: 1 µF flying (CP-CN) and 1 µF on VSS (10.2.2.1, p. 13).
+part drv632 {
+    symbol "Amplifier_Audio:DRV632"
+    reference U
+    value DRV632
+    description "2 Vrms ground-referenced stereo line driver, adjustable gain, 3.3 V supply, TSSOP-14"
+    datasheet "https://www.ti.com/lit/ds/symlink/drv632.pdf"
+    manufacturer "Texas Instruments"
+    order mpn="DRV632PWR" lcsc=C88714 mouser="595-DRV632PWR"
+
+    pin INR_P input symbol="+INR"
+    pin INR_N input symbol="-INR"
+    pin OUTR output
+    pin GND power_in
+    pin MUTE input symbol="~{Mute}"
+    pin VSS power_out
+    pin CN passive
+    pin CP passive
+    pin VDD power_in
+    pin UVP input
+    pin OUTL output
+    pin INL_N input symbol="-INL"
+    pin INL_P input symbol="+INL"
+
+    package tssop14 footprint="Package_SO:TSSOP-14_4.4x5mm_P0.65mm" {
+        pad INR_P 1
+        pad INR_N 2
+        pad OUTR 3
+        pad GND 4
+        pad MUTE 5
+        pad VSS 6
+        pad CN 7
+        pad CP 8
+        pad VDD 9
+        pad GND 10
+        pad UVP 11
+        pad OUTL 12
+        pad INL_N 13
+        pad INL_P 14
+    }
+
+    port vdd type=power {
+        require net.voltage min="3.0V" max="3.6V"
+        add net.draw "25mA"
+        line rail pin=VDD
+        line gnd pin=GND
+    }
+}
+
+// ── Power ───────────────────────────────────────────────────────────────────────────────────
+
+// Diodes Inc. AP7313-18SAG-7: 150 mA, 1.8 V LDO, SOT-23 ("SA" pin-out). AP7313 Rev. 2
+// (../datasheets/AP7313.pdf): input 2-6 V (p. 1); SOT23 pins IN 1, OUT 2, GND 3 (p. 2); at least
+// 1 µF on IN and 1 µF ceramic on OUT (p. 3). The SOT23R ("SR") variant swaps IN and GND: order
+// the SAG part only.
+part ap7313-18 {
+    symbol "Regulator_Linear:AP7313-18SAG"
+    reference U
+    value "AP7313-18SAG-7"
+    description "150mA LDO, 1.8V fixed, SOT-23 (IN 1, OUT 2, GND 3)"
+    datasheet "https://www.diodes.com/assets/Datasheets/AP7313.pdf"
+    manufacturer "Diodes Incorporated"
+    order mpn="AP7313-18SAG-7" lcsc=C460373 mouser="621-AP7313-18SAG-7"
+
+    pin IN power_in
+    pin OUT power_out
+    pin GND power_in
+
+    package sot23 footprint="Package_TO_SOT_SMD:SOT-23" {
+        pad IN 1
+        pad OUT 2
+        pad GND 3
+    }
+
+    port in type=power {
+        require net.voltage min="2V" max="6V"
+        add net.draw "out.draw"
+        line rail pin=IN
+        line gnd pin=GND
+    }
+    // 1.8 V output. Tolerance: an assumption of ±2 % (the datasheet's accuracy row was not
+    // checked); either way it sits inside VDDD's 1.1-2.0 V.
+    port out type=power {
+        set net.voltage "1.8V" tolerance="2%"
+        assert "draw <= 150mA" message="the AP7313 is rated for 150 mA; its loads draw {draw}"
+        line rail pin=OUT
+        line gnd pin=GND
+    }
+}
+
+// Murata BLM18KG601SN1D: 600 Ω at 100 MHz chip ferrite bead, 0603, 1.3 A. Isolates the analog
+// supplies from the Teensy's 3.3 V, as on PJRC's Audio Shield ("Ferrite 600").
+part ferrite-600r {
+    symbol "Device:FerriteBead_Small"
+    reference FB
+    value "600Ω@100MHz"
+    description "Ferrite bead, 600 Ω at 100 MHz, 1.3 A, 0603"
+    datasheet "https://www.murata.com/en-us/products/productdetail?partno=BLM18KG601SN1%23"
+    manufacturer Murata
+    order mpn="BLM18KG601SN1D" lcsc=C85833
+
+    pin A passive
+    pin B passive
+    port a pin=A
+    port b pin=B
+
+    package chip footprint="Inductor_SMD:L_0603_1608Metric" {
+        pad A 1
+        pad B 2
+    }
+}
+
+// SS14: 1 A, 40 V Schottky rectifier in SMA (DO-214AC). Ports follow forward current: a is
+// the anode, b the cathode; the band marks the cathode, KiCad D_SMA pad 1. VF ≤ 0.55 V at 1 A,
+// 40 V VRRM (MDD SS12-SS1200 datasheet, ../datasheets/SS14.pdf). Same part as DroidCANBridge.
+part ss14 {
+    symbol "Device:D_Schottky"
+    reference D
+    value SS14
+    description "Schottky diode, 40 V, 1 A, SMA"
+    datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf"
+    manufacturer "MDD (Microdiode Semiconductor)"
+    order mpn=SS14 lcsc=C2480
+
+    pin K passive
+    pin A passive
+    port a pin=A
+    port b pin=K
+
+    package sma footprint="Diode_SMD:D_SMA" {
+        pad K 1
+        pad A 2
+    }
+}
+
+// ── Connectors ──────────────────────────────────────────────────────────────────────────────
+
+// SHOU HAN PJ-327A 5JJ: slim 3.5 mm stereo jack, SMD, 6 x 12.2 x 5.2 mm body with a 2 mm barrel
+// (LCSC C668605). The same jack as the original HCR shield. Source: SHOU HAN drawing dated
+// 2020-06-24 (../datasheets/PJ-327A.pdf, p. 1). Pins from its schematic and side view: 1 and 2
+// are sleeve contacts (both drawn on the plug body, both nearest the opening); 3 the ring
+// (middle); 4 the tip (at the back); 5 a switch resting on the tip contact, open once a plug is
+// in. Rated 30 V DC, 0.5 A. Pad map (top view, opening up): 1/3/5 right, 2/4 left.
+part pj-327a {
+    symbol "Connector_Audio:AudioJack3_SwitchT"
+    reference J
+    value "PJ-327A"
+    description "3.5 mm stereo audio jack, SMD, right-angle, tip switch, 6 mm wide"
+    datasheet "https://www.lcsc.com/product-detail/C668605.html"
+    manufacturer "SHOU HAN"
+    order mpn="PJ-327A 5JJ" lcsc=C668605
+
+    pin SLEEVE passive symbol="S"
+    pin RING passive symbol="R"
+    pin TIP passive symbol="T"
+    pin TIP_SW passive symbol="TN"
+
+    package smd footprint="VocalizerShield:Jack_3.5mm_SHOUHAN_PJ-327A_SMD" {
+        pad SLEEVE 1
+        pad SLEEVE 2
+        pad RING 3
+        pad TIP 4
+        pad TIP_SW 5
+    }
+}
+
+// JST XH 2.50 mm top-entry through-hole headers, 3 and 4 positions. Pin 1 is marked on the
+// housing. Source: JST XH catalog (../datasheets/JST-XH.pdf). Same family as DroidCANBridge.
+part jst-xh-3 {
+    symbol "Connector_Generic:Conn_01x03"
+    reference J
+    value "JST XH 3-pin"
+    description "JST XH 2.50 mm three-position polarized, top-entry through-hole header"
+    datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+    manufacturer JST
+    order mpn="B3B-XH-A(LF)(SN)" lcsc=C144394
+
+    pin 1 passive
+    pin 2 passive
+    pin 3 passive
+
+    package vertical footprint="Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" {
+        pad 1 1
+        pad 2 2
+        pad 3 3
+    }
+}
+
+part jst-xh-4 {
+    symbol "Connector_Generic:Conn_01x04"
+    reference J
+    value "JST XH 4-pin"
+    description "JST XH 2.50 mm four-position polarized, top-entry through-hole header"
+    datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+    manufacturer JST
+    order mpn="B4B-XH-A(LF)(SN)" lcsc=C144395
+
+    pin 1 passive
+    pin 2 passive
+    pin 3 passive
+    pin 4 passive
+
+    package vertical footprint="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical" {
+        pad 1 1
+        pad 2 2
+        pad 3 3
+        pad 4 4
+    }
+}
+
+// Bourns MF-NSMF020X-2: PTC resettable fuse, 1206, Style 2 (freeXpansion), between CAN_GND and
+// GND. The PunderWorks CAN standard leaves this part to each board; this is the same part as
+// DroidCANBridge's, sized for a 5 V board (DroidPowerSense's 1812 part is for the battery rail).
+// Source: ../datasheets/MF-NSMF.pdf: Vmax 30 V, Imax 60 A, Ihold 0.20 A, Itrip 0.40 A,
+// Rmin 0.60 ohm, R1max 3.3 ohm, max time to trip 0.6 s at 1.0 A, tripped dissipation 0.6 W (p. 1);
+// Ihold 0.10 A at 85 °C (p. 3); Style 2 body 3.00-3.40 x 1.40-1.80 mm, recommended pads
+// 1.0 x 1.6 mm, 2.0 mm gap (p. 8). LCSC C210358 (JLCPCB Extended). Non-polarized.
+part ptc-mf-nsmf020x {
+    symbol "Device:Polyfuse"
+    reference F
+    value "MF-NSMF020X-2"
+    description "PTC resettable fuse, 30 V, 60 A max fault, 0.20 A hold, 1206"
+    datasheet "https://www.bourns.com/docs/Product-Datasheets/mf-nsmf.pdf"
+    manufacturer "Bourns"
+    order mpn="MF-NSMF020X-2" lcsc=C210358 mouser="652-MF-NSMF020X-2" digikey="MF-NSMF020X-2CT-ND"
+
+    pin 1 passive
+    pin 2 passive
+    port a pin=1
+    port b pin=2
+
+    package smd-1206 footprint="VocalizerShield:Bourns_MF-NSMF_1206_Style2" {
+        pad 1 1
+        pad 2 2
+    }
+}
+
+// ── Loose parts (BOM only) ───────────────────────────────────────────────────────────────────
+// Bought with the board but not placed on it: no pins, an outline-only footprint, and `hand=#true`
+// on the placement, so they are in the purchasing BOM, marked DNP for the assembler, and left out of
+// the placement file (as on DroidPowerSense).
+
+// Würth 60900213421: 2.54 mm closed-top jumper shunt for J_VIO1, J_VIO3 and J_TERM (the
+// PunderWorks CAN standard's TERM shunt, as on DroidPowerSense).
+part jumper-shunt {
+    symbol "Connector_Generic:Conn_01x02"
+    reference SH
+    value "Jumper shunt for 2.54mm PinHeader"
+    description "2.54 mm pitch 2-position jumper shunt, closed top"
+    manufacturer "Würth Elektronik"
+    order mpn="60900213421" mouser="710-60900213421" digikey="732-2678-ND"
+
+    package shunt footprint="VocalizerShield:BOM_Only_JumperShunt" {
+    }
+}
+
+// XFCN PZ254V-11-40P: standard 2.54 mm 1x40 male pin header, 0.64 mm (0.025 in) square posts,
+// the same family as J_TERM/J_VIO. Two per board, each cut to 24 pins and hand-soldered to the
+// Teensy 4.1 so it plugs into J_TEENSY_A/B. Samtec lists 0.025 in square-post strips (TSW) as
+// SSW's mate. LCSC C2895846 (6,991, checked 2026-11-17); second source Samtec TSW-124-07-T-S
+// (an exact 1x24) or any 0.1 in breakaway header. Not needed for a Teensy bought with pins.
+part teensy-header {
+    symbol "Connector_Generic:Conn_01x02"
+    reference HDR
+    value "1x40 male 2.54 mm (cut to 24)"
+    description "2.54 mm 1x40 male pin header, 0.64 mm square posts, breakaway; cut to 1x24 for the Teensy"
+    manufacturer XFCN
+    order mpn="PZ254V-11-40P" lcsc=C2895846
+
+    package strip footprint="VocalizerShield:BOM_Only_PinHeader" {
+    }
+}

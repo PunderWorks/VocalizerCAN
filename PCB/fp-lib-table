@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "VocalizerShield") (type "KiCad") (uri "${KIPRJMOD}/libraries/VocalizerShield.pretty") (options "") (descr "Project footprints"))
+)

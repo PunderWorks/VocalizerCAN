@@ -1,0 +1,669 @@
+                                                                                                           AP7313
+                                                        150mA, Low Quiescent Current, Fast Transient
+                                                                      Low Dropout Linear Regulator
+
+Features                                                       Description
+
+   •    150mA Low Dropout Regulator in 3-pin package           The AP7313 is a 150mA, fixed output voltage, low dropout linear
+   •    Very low IQ over full load: 65µA                       regulator. The device included pass element, error amplifier,
+                                                               band-gap, current limit and thermal shutdown circuitry.
+   •    Wide input voltage range: 2V to 6V
+   •    Fixed output options: 1.0V to 3.3V                     The characteristics of low dropout voltage and low quiescent
+   •    PSRR: 65dB at 100Hz                                    current make it suitable for low power applications, for example,
+   •    Fast start-up time: 80µs                               battery powered devices. The typical quiescent current is
+                                                               approximately 65μA.
+   •    Stable with low ESR, 1µF ceramic output capacitor
+   •    Excellent Load/Line Transient Response                 Built-in current-limit and thermal-shutdown functions prevent IC
+   •    Low dropout: 150mV typical at 150mA                    from damage in fault conditions.
+   •    Current limit protection
+   •    Short circuit protection                               The AP7313 is available in SOT23 package with different
+                                                               pin-outs.
+   •    Thermal shutdown protection
+   •    Ambient temperature range: -40ºC to 85°C
+   •    SOT23 and SOT23R: Available in “Green” Molding
+        Compound (No Br, Sb)
+    •   Lead Free Finish/RoHS Compliant (Note 1)
+
+
+
+
+Applications
+
+   •    Notebook and Desktop Computers and Pheripherals
+   •    Portable Devices
+   •    Battery Powered Devices
+   •    CD-ROM, DVD and LAN Cards
+
+
+
+Typical Application Circuit
+
+
+                       VIN                                                                VOUT
+                                                      IN             OUT
+
+                                                            AP7313
+
+                             1uF                                                                 1uF
+                                                             GND
+
+
+
+
+AP7313 Rev. 2                                        1 of 13                                             NOVEMBER 2009
+                                                  www.diodes.com                                          © Diodes Incorporated
+                                                                                                                             AP7313
+                                                                150mA, Low Quiescent Current, Fast Transient
+                                                                              Low Dropout Linear Regulator
+
+Ordering Information
+
+
+                                                AP7313 - XX XX G - 7
+
+
+
+                     Output                          Package                         Green                        Packing
+                  10 : 1.0V                     SA : SOT23                         G : Green                7 : Tape & Reel
+                  12 : 1.2V                     SR : SOT23R
+                  15 : 1.5V
+                  18 : 1.8V
+                  20 : 2.0V
+                  25 : 2.5V
+                  28 : 2.8V
+                  30 : 3.0V
+                  33 : 3.3V
+
+
+                                                            Packaging                          7” Tape and Reel
+         Device                Package Code
+                                                             (Note 2)                    Quantity        Part Number Suffix
+AP7313-XXSAG-7                          SA                    SOT23                  3000/Tape & Reel            -7
+AP7313-XXSRG-7                          SR                   SOT23R                  3000/Tape & Reel            -7
+Notes:   1. EU Directive 2002/95/EC (RoHS). All applicable RoHS exemptions applied. Please visit our website at
+            http://www.diodes.com/products/lead_free.html
+         2. Pad layout as shown on Diodes Inc. suggested pad layout document AP02001, which can be found on our website at
+            http://www.diodes.com/datasheets/ap02001.pdf.
+
+
+
+
+Pin Assignment
+
+ (1) SOT23                                                                (1) SOT23R
+
+                          ( Top View )                                                            ( Top View )
+
+
+                IN 1                                                                 GND 1
+
+                                             3 GND                                                                   3 IN
+
+             OUT 2                                                                   OUT 2
+
+
+
+
+AP7313 Rev. 2                                              2 of 13                                                       NOVEMBER 2009
+                                                        www.diodes.com                                                       © Diodes Incorporated
+                                                                                       AP7313
+                                           150mA, Low Quiescent Current, Fast Transient
+                                                         Low Dropout Linear Regulator
+
+Pin Descriptions
+
+                         Pin Number
+  Pin Name                                                           Description
+                     SOT23       SOT23R
+                                              Voltage input pin. Bypass to ground through at least 1µF
+      IN               1           3
+                                              capacitor
+                                              Voltage output pin. Bypass to ground through 1µF
+     OUT               2           2
+                                              ceramic capacitor
+     GND               3           1          Ground
+
+
+
+Functional Block Diagram
+
+
+
+
+                IN                                                                 OUT
+
+
+                                                         C urre nt Lim it
+                                           G ate
+                                                         and T herm a l
+                                           D river
+                                                          S hutdow n        R
+
+
+
+
+                                                            V REF
+
+                                                                            R
+
+                                                                                   GND
+
+
+
+
+AP7313 Rev. 2                             3 of 13                                    NOVEMBER 2009
+                                       www.diodes.com                                 © Diodes Incorporated
+                                                                                                                    AP7313
+                                                                      150mA, Low Quiescent Current, Fast Transient
+                                                                                    Low Dropout Linear Regulator
+
+Absolute Maximum Ratings
+
+   Symbol                                Parameter                                                  Ratings                 Units
+  ESD HBM              Human Body Model ESD Protection                                                  6                    kV
+  ESD MM               Machine Model ESD Protection                                                   400                    V
+     VIN               Input Voltage                                                                    7                    V
+                       Continuous Load Current                                                  Internal Limited
+         TOP           Operating Junction Temperature Range                                        -40 ~ 125                 °C
+         TST           Storage Temperature Range                                                    -65 ~150                 °C
+                                                       SOT23                                          600                    mW
+         PD            Power Dissipation (Note 3)
+                                                       SOT23R                                         540                    mW
+         TJ            Maximum Junction Temperature                                                   150                    °C
+
+
+
+Recommended Operating Conditions
+
+   Symbol                              Parameter                                               Min          Max              Unit
+      VIN            Input voltage                                                              2             6                V
+     IOUT            Output Current (Note 4)                                                    0           150              mA
+      TA             Operating Ambient Temperature                                             -40           85               °C
+Notes:    3. Ratings apply to ambient temperature at 25°C
+          4. The device maintains a stable, regulated output voltage without a load current.
+
+
+
+
+AP7313 Rev. 2                                                    4 of 13                                           NOVEMBER 2009
+                                                              www.diodes.com                                       © Diodes Incorporated
+                                                                                                                                  AP7313
+                                                                     150mA, Low Quiescent Current, Fast Transient
+                                                                                   Low Dropout Linear Regulator
+
+Electrical Characteristics
+
+         o
+(TA = 25 C, VIN = VOUT +1V, CIN = 1uF, COUT = 1uF, unless otherwise stated)
+ Symbol                               Parameter          Test Conditions         Min Typ. Max Unit
+                                                 IOUT = 0mA                       ⎯    55   75
+     IQ   Input Quiescent Current                                                                 μA
+                                                 IOUT = 150mA                          65   85
+ VDropout Dropout Voltage (Note 5)               IOUT = 150mA                         150 300 mV
+                                                 TA = -40oC to 85oC,
+   VOUT Output Voltage Accuracy                                                   -2         2    %
+                                                 IOUT = 30mA
+  ΔVOUT                                          VIN = (VOUT +1V) to VIN-Max,
+          Line Regulation                                                             0.01 0.20 %/V
+ /ΔVIN/V                                         IOUT = 1mA
+  ΔVOUT                                          VIN = (VOUT +1V) to VIN-Max,
+          Load Regulation                                                        -0.6       0.6   %
+  /VOUT                                          IOUT from 1mA to 150mA
+                                                 VEN = 0V to 2.0V, VOUT = 1.8V
+    tST   Start-up Time                                                                80         μs
+                                                 IOUT = 150mA
+                                                 VIN = [VOUT +1V]VDC + 0.5VppAC,
+  PSRR PSRR                                                                            65         dB
+                                                 f = 100Hz, IOUT = 30mA
+                                                 VIN = VIN-Min to VIN-Max,
+  ISHORT Short-circuit Current                                                         50         mA
+                                                 VOUT < 0.2V
+                                                 VIN = (VOUT +1V) to VIN-Max,
+   ILIMIT Current limit                                                          200 300          mA
+                                                 VOUT/ROUT = 0.5A
+  TSHDN Thermal shutdown threshold                                                    140         °C
+   THYS   Thermal shutdown hysteresis                                                  15         °C
+                                                                                                o
+                                                 SOT23 (Note 6)                       207         C/W
+    θJA   Thermal Resistance Junction-to-Ambient                                                o
+                                                 SOT23R (Note 6)                      230         C/W
+Notes:       5. Dropout voltage is the voltage difference between the input and the output at which the output voltage drops 2% below its nominal value.
+                This parameter only applies to output voltages above 1.8V.
+             6. Test conditions for SOT23 and SOT23R: Device mounted on FR-4 substrate PCB, with minimum recommended pad layout, 2oz copper, single
+                sided.
+
+
+
+
+AP7313 Rev. 2                                                    5 of 13                                                       NOVEMBER 2009
+                                                              www.diodes.com                                                     © Diodes Incorporated
+                                                                                                                                                                                                                                   AP7313
+                                                                                                                             150mA, Low Quiescent Current, Fast Transient
+                                                                                                                                           Low Dropout Linear Regulator
+
+Typical Performance Characteristics
+
+
+                                                          Quiescent Current vs Input Voltage                                                                                            Quiescent Current vs Input Voltage
+                                                                    Iload=150mA                                                                                                                    Iload=0mA
+                                        60                                                                                                                                  60
+
+                                                     Vout=1.8V                                                                                                                          Vout=1.8V
+                                                                                         90℃
+
+
+
+
+  Quiescent Current (uA)                                                                                                                     Quiescent Current (uA)
+                                        56                                                                                                                                  56
+
+
+                                        52                                                                                                                                  52                                     90℃
+
+                                        48                                                                                                                                  48
+
+                                                                    25℃                           -45℃
+                                        44                                                                                                                                  44
+                                                                                                                                                                                                                                     -45℃
+                                                                                                                                                                                                                           25℃
+                                        40                                                                                                                                  40
+                                             2.8         3.2        3.6          4        4.4      4.8     5.2     5.6        6                                                  2.8     3.2        3.6      4      4.4     4.8      5.2         5.6   6
+
+                                                                             Input Voltage (V)                                                                                                              Input Voltage (V)
+
+
+
+
+                                                                      Line Regulation (%/V)                                                                                                          Load Regulation (%)
+                                        0.06                                                                                                                              2.4
+
+
+
+
+         Output Voltage Variation (%)
+                                                         Vout=1.8V                                                                                                                     Vout=1.8V
+
+
+
+
+                                                                                                                                    Output Voltage Variation (%)
+                                        0.05             Vin=Vout +1V                                                                                                       2
+                                                                                                                                                                                       Vin=Vout +1V                       -45℃
+                                                                                                   90℃
+                                                                                                                                                                          1.6
+                                        0.04
+                                                                                                                                                                          1.2
+                                        0.03                                                25℃                                                                                                                            90℃
+                                                                                                                                                                          0.8
+                                        0.02
+                                                                    -45℃                                                                                                  0.4
+                                                                                                                                                                                                                                 25℃
+                                        0.01
+                                                                                                                                                                            0
+
+                                              0                                                                                                                           -0.4
+                                                   2.8     3.2        3.6            4      4.4     4.8     5.2        5.6     6                                                 0             30             60           90              120         150
+                                                                             Input Voltage (V)                                                                                                            Output Current (mA)
+
+
+
+                                                                          Dropout Voltage                                                                                                  Short Circuit vs Input Voltage
+                                        200                                                                                                                                 55
+
+                                                         Vout=2.5V                          90℃                                                                                         Vout=1.8V
+                                        160
+                                                                                                                                                                                                                 -45℃
+                                                                                                                                                                            50
+
+
+
+
+                 Dropout Voltage (mV)                                                                                                               Output Current (mA)
+                                        120
+                                                                                 25℃
+                                                                                                                                                                            45
+                                         80
+
+                                                                                                                                                                            40
+                                         40                                                        -45℃                                                                                                                           90℃
+                                                                                                                                                                                                    25℃
+                                             0                                                                                                                              35
+                                                 0             25           50            75         100         125         150                                                 2.8     3.2        3.6      4      4.4    4.8      5.2          5.6   6
+                                                                            Output Current (mA)                                                                                                              Input Voltage (V)
+
+
+
+
+AP7313 Rev. 2                                                                                                        6 of 13                                                                                                     NOVEMBER 2009
+                                                                                                                  www.diodes.com                                                                                                  © Diodes Incorporated
+                                                                                                                                        AP7313
+                                                                                         150mA, Low Quiescent Current, Fast Transient
+                                                                                                       Low Dropout Linear Regulator
+
+Typical Performance Characteristics                                                               (Continued)
+
+
+
+                                         Current Limit vs Input Voltage                                                   PSRR
+                            310                                                                            80
+                                                                            Vout=1.8V                      75                     Vout=1.8V
+                                                                            Ta=25℃                                                Vin=2.8V
+                            305                                                                            70
+
+
+
+
+       Current Limit (mA)
+                                                                                                                                  Cin=Cout=1uF
+                                                                                                           65
+                                                                                                                                  Ta=25℃
+
+
+                                                                                               PSRR (dB)
+                                                                                                           60
+                            300
+                                                                                                           55
+                                                                                                           50
+                            295                                                                            45
+                                                                                                           40
+
+                            290                                                                            35
+                                  2.8   3.2   3.6       4      4.4    4.8   5.2    5.6     6                    0.1   1            10              100
+                                                        Input Voltage (V)                                             Frequency (kHz)
+
+
+
+                                                         PSRR                                                             PSRR
+                            80                                                                             80
+
+                            75                                        Vout=2.5V                            75                    Vout=3.3V
+                                                                      Vin=3.5V                             70                    Vin=4.3V
+                            70                                                                                                   Cin=Cout=1uF
+                                                                      Cin=Cout=1uF
+                            65                                                                             65                    Ta=25℃
+                                                                      Ta=25℃
+
+
+
+ PSRR (dB)                                                                                     PSRR (dB)
+                            60                                                                             60
+
+                            55                                                                             55
+                            50                                                                             50
+
+                            45                                                                             45
+                            40                                                                             40
+                            35                                                                             35
+                                 0.1                1                  10                100                    0.1   1            10              100
+                                                    Frequency (kHz)                                                   Frequency (kHz)
+
+
+
+
+AP7313 Rev. 2                                                                        7 of 13                                       NOVEMBER 2009
+                                                                                  www.diodes.com                                    © Diodes Incorporated
+                                                                                                      AP7313
+                                                         150mA, Low Quiescent Current, Fast Transient
+                                                                       Low Dropout Linear Regulator
+
+Typical Performance Characteristics                            (Continued)
+
+
+                Line Transient Response                                      Line Transient Response
+                                                                                             Vin=5.3V to 4.3V (1V/div)
+                             Vin=4.3V to 5.3V (1V/div)                                       Tf=15us
+                             Tr=15us
+
+
+
+
+                             Vout=3.3V (100mV/div)                                           Vout=3.3V (100mV/div)
+
+
+
+
+                             Iout=150mA (150mA/div)                                          Iout=150mA (150mA/div)
+
+
+
+                     Time (50us/div)                                              Time (50us/div)
+
+                Load Transient Response                                      Load Transient Response
+ Tr=Tf=15us                                                     Tr=Tf=15us
+ Vin=3.5V                    Vout=2.5V                          Vin=4.3V                  Vout=3.3V
+                             (100mV/div)                                                  (100mV/div)
+
+
+
+
+                 Iout=1mA to 150mA                                            Iout=1mA to 150mA
+                 (50mA/div)                                                   (50mA/div)
+
+
+
+
+                     Time (50us/div)                                              Time (50us/div)
+
+
+
+
+AP7313 Rev. 2                                     8 of 13                                           NOVEMBER 2009
+                                               www.diodes.com                                        © Diodes Incorporated
+                                                                                            AP7313
+                                                     150mA, Low Quiescent Current, Fast Transient
+                                                                   Low Dropout Linear Regulator
+
+Typical Performance Characteristics                        (Continued)
+
+
+                Start-Up Time (No Load)                            Start-Up Time (150mA Load)
+
+
+                            Vin=0 to 4.3V (1V/div)                              Vin=0 to 4.3V (1V/div)
+                            Cin =Cout=1uF                                       Cin =Cout=1uF
+
+
+
+
+                            Vout=3.3V (1.5V/div)                                Vout=3.3V (1.5V/div)
+
+
+
+
+                                                                                Iout=150mA (150mA/div)
+
+
+
+                    Time (50us/div)                                      Time (50us/div)
+
+
+
+
+Application Note
+
+AP7313 Rev. 2                                    9 of 13                                   NOVEMBER 2009
+                                              www.diodes.com                               © Diodes Incorporated
+                                                                                                                 AP7313
+                                                             150mA, Low Quiescent Current, Fast Transient
+                                                                           Low Dropout Linear Regulator
+
+
+Input Capacitor                                                     to cool down. When the junction temperature reduces to
+                                                                    approximately +125°C the output circuitry is enabled again.
+A 1μF ceramic capacitor is recommended to connect between
+                                                                    Depending on power dissipation, thermal resistance, and
+VIN and GND pins to decouple input power supply glitch and
+                                                                    ambient temperature, the thermal protection circuit may cycle
+noise. The amount of the capacitance may be increased
+                                                                    on and off. This cycling limits the heat dissipation of the
+without limit. This input capacitor must be located as close as
+                                                                    regulator, protecting it from damage due to overheating.
+possible to the device to assure input stability and less noise.
+For PCB layout, a wide copper trace is required for both VIN and
+GND. A lower ESR capacitor allows the use of less                   Ultra Fast Start-up
+capacitance, while higher ESR type requires more                    After turned on, the AP7313 is able to provide full power in as
+capacitance.                                                        little as tens of microseconds, typically 80µs, without sacrificing
+                                                                    low ground current. This feature will help load circuitry move in
+                                                                    and out of standby mode in real time, eventually extend battery
+Output Capacitor
+                                                                    life for mobile phones and other portable devices.
+The output capacitor is required to stabilize and help transient
+response for LDO. The AP7313 is stable with very small              Fast Transient Response
+ceramic output capacitors. The recommended capacitance is           Fast transient response LDOs can also extend battery life.
+from 1μF to 4.7μF, Equivalent Series Resistance (ESR) is from       TDMA-based cell phone protocols such as Global System for
+10mΩ to 200mΩ, and temperature characteristic is X7R or X5R.        Mobile Communications (GSM) have a transmit/receive duty
+Higher capacitance values help to improve load/line transient       factor of only 12.5 percent, enabling power savings by putting
+response. The output capacitance may be increased to keep           much of the baseband circuitry into standby mode in between
+low undershoot/overshoot. Place output capacitor as close as        transmit cycles. In baseband circuits, the load often transitions
+possible to OUT and GND pins, and keep the leads as short as        virtually instantaneously from 100µA to 100mA. To meet this
+possible.                                                           load requirement, the LDO must react very quickly without a
+                                                                    large voltage drop or overshoot — a requirement that cannot
+No Load Stability                                                   be met with conventional, general-purpose LDOs.
+No minimum load is required to keep the device stable. The
+device will remain stable and regulated in no load condition.       The AP7313’s fast transient response from 0 to 150mA
+                                                                    provides stable voltage supply for fast DSP and GSM chipset
+                                                                    with fast changing load.
+Current Limit Protection
+When output current at OUT pin is higher than current limit         Small Overshoot and Undershoot
+threshold, the current limit protection will be triggered and       The AP7313 has small and controlled overshoot and
+clamp the output current to approximately 300mA to prevent          undershoot in load and line transitions. This helps to protect
+over-current and to protect the regulator from damage due to        supplied circuit from damage and operation error caused by
+overheating.                                                        glitches. This feature also permits the usage of small value
+                                                                    output decoupling capacitor with AP7313.
+Short Circuit Protection
+When OUT pin is short-circuit to GND or OUT pin voltage is          Low Quiescent Current
+less than 200mV, short circuit protection will be triggered and
+clamp the output current to approximately 50mA. This feature        The AP7313, consuming only around 65µA for all input range
+protects the regulator from over-current and damage due to          and output loading, provides great power saving in portable
+overheating.                                                        and low power applications.
+
+Thermal Shutdown Protection                                         Wide Output Options
+Thermal protection disables the output when the junction            The AP7313, with multiples of fixed output voltage options,
+temperature rises to approximately +140°C, allowing the device      provides a versatile LDO solution for many portable
+                                                                    applications.
+
+
+
+
+Marking Information
+
+AP7313 Rev. 2                                            10 of 13                                               NOVEMBER 2009
+                                                      www.diodes.com                                            © Diodes Incorporated
+                                                                               AP7313
+                                           150mA, Low Quiescent Current, Fast Transient
+                                                         Low Dropout Linear Regulator
+
+
+(1) SOT23 and SOT23R
+
+                        ( Top View )
+
+                             3          XX : Identification code
+                                         Y : Year 0~9
+                         XX Y W X        W : Week : A~Z : 1~26 week;
+                                              a~z : 27~52 week; z represents
+                                              52 and 53 week
+                         1        2      X : A~Z : Green
+
+
+
+                         Device            Package       Identification Code
+                       AP7313-10SA          SOT23               NR
+                       AP7313-12SA          SOT23                NS
+                       AP7313-15SA          SOT23                NT
+                       AP7313-18SA          SOT23               NU
+                       AP7313-20SA          SOT23                NV
+                       AP7313-25SA          SOT23               NW
+                       AP7313-28SA          SOT23                NX
+                       AP7313-30SA          SOT23                NY
+                       AP7313-33SA          SOT23                NZ
+                       AP7313-10SR         SOT23R                SA
+                       AP7313-12SR         SOT23R                SB
+                       AP7313-15SR         SOT23R                SC
+                       AP7313-18SR         SOT23R                SD
+                       AP7313-20SR         SOT23R                SE
+                       AP7313-25SR         SOT23R                SF
+                       AP7313-28SR         SOT23R               SG
+                       AP7313-30SR         SOT23R                SH
+                       AP7313-33SR         SOT23R                SJ
+
+
+
+
+Package Information           (All Dimensions in mm)
+
+
+
+AP7313 Rev. 2                             11 of 13                             NOVEMBER 2009
+                                       www.diodes.com                          © Diodes Incorporated
+                                                                         AP7313
+                                         150mA, Low Quiescent Current, Fast Transient
+                                                       Low Dropout Linear Regulator
+
+
+(1) Package Type: SOT23 and SOT23R
+
+
+
+
+AP7313 Rev. 2                           12 of 13                        NOVEMBER 2009
+                                     www.diodes.com                     © Diodes Incorporated
+                                                                                                                    AP7313
+                                                            150mA, Low Quiescent Current, Fast Transient
+                                                                          Low Dropout Linear Regulator
+
+                                                          IMPORTANT NOTICE
+
+ DIODES INCORPORATED MAKES NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, WITH REGARDS TO THIS
+ DOCUMENT, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ PARTICULAR PURPOSE (AND THEIR EQUIVALENTS UNDER THE LAWS OF ANY JURISDICTION).
+
+ Diodes Incorporated and its subsidiaries reserve the right to make modifications, enhancements, improvements, corrections or other
+ changes without further notice to this document and any product described herein. Diodes Incorporated does not assume any
+ liability arising out of the application or use of this document or any product described herein; neither does Diodes Incorporated
+ convey any license under its patent or trademark rights, nor the rights of others. Any Customer or user of this document or products
+ described herein in such applications shall assume all risks of such use and will agree to hold Diodes Incorporated and all the
+ companies whose products are represented on Diodes Incorporated website, harmless against all damages.
+
+ Diodes Incorporated does not warrant or accept any liability whatsoever in respect of any products purchased through unauthorized
+ sales channel.
+ Should Customers purchase or use Diodes Incorporated products for any unintended or unauthorized application, Customers shall
+ indemnify and hold Diodes Incorporated and its representatives harmless against all claims, damages, expenses, and attorney fees
+ arising out of, directly or indirectly, any claim of personal injury or death associated with such unintended or unauthorized
+ application.
+
+ Products described herein may be covered by one or more United States, international or foreign patents pending. Product names
+ and markings noted herein may also be covered by one or more United States, international or foreign trademarks.
+
+                                                            LIFE SUPPORT
+
+ Diodes Incorporated products are specifically not authorized for use as critical components in life support devices or systems
+ without the express written approval of the Chief Executive Officer of Diodes Incorporated. As used herein:
+
+ A. Life support devices or systems are devices or systems which:
+
+           1. are intended to implant into the body, or
+
+           2. support or sustain life and whose failure to perform when properly used in accordance with instructions for use provided
+              in the labeling can be reasonably expected to result in significant injury to the user.
+
+ B.   A critical component is any component in a life support device or system whose failure to perform can be reasonably expected
+      to cause the failure of the life support device or to affect its safety or effectiveness.
+
+ Customers represent that they have all necessary expertise in the safety and regulatory ramifications of their life support devices or
+ systems, and acknowledge and agree that they are solely responsible for all legal, regulatory and safety-related requirements
+ concerning their products and any use of Diodes Incorporated products in such safety-critical, life support devices or systems,
+ notwithstanding any devices- or systems-related information or support that may be provided by Diodes Incorporated. Further,
+ Customers must fully indemnify Diodes Incorporated and its representatives against any damages arising out of the use of Diodes
+ Incorporated products in such safety-critical, life support devices or systems.
+
+ Copyright © 2009, Diodes Incorporated
+
+ www.diodes.com
+
+
+
+
+AP7313 Rev. 2                                            13 of 13                                                  NOVEMBER 2009
+                                                      www.diodes.com                                               © Diodes Incorporated
+
