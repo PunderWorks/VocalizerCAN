@@ -19,6 +19,8 @@ before changing the hardware, and add to it rather than re-deciding something al
   datasheets (fetched with the `pcb-design` skill's `datasheet.py`), `PCB/reference/` the photos of
   the original board, `PCB/libraries/` project footprints and 3D models, and the KiCad project
   (`VocalizerShield.*`) beside them.
+- `standoff/` — 3D-printable mounting standoff: STL, STEP and the Fusion source (`.f3d`). See its
+  README; update it if the board outline or mounting holes move.
 - `ci/` — the Cargo-locked Stackup CLI (`ci/stackup/`) and the PCB sync check (`check_pcb_sync.py`).
 - `scripts/pcb/` — KiCad scripts: the first placement (`place.py`, superseded by hand edits: don't
   rerun it), the copper pours (`pours.py`) and the silkscreen labels (`silkscreen.py`).
