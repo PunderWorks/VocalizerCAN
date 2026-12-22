@@ -67,3 +67,12 @@ PCB/stackup.3dshapes/
 
 # Photos of the original shield: a working reference only, never committed
 PCB/reference/*.jpg
+
+# PlatformIO build output
+.pio/
+
+# HCR's firmware and anything patched from it: Human Cyborg Relations' work,
+# never committed. Keep your copy here if you like.
+hcr/
+*.hex
+!PCB/**/*.hex
