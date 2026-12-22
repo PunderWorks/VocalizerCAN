@@ -11,6 +11,7 @@
 // natively) and PunderCAN, the hardware access in src/hw.
 #include <string.h>
 
+#include <punder_can/node_ids.h>
 #include <punder_can/serial_bridge.h>
 #include <punder_can/static_node.h>
 
@@ -32,6 +33,8 @@ extern const vcan::WrapperConfig vcan_config;  // hw/header.c; patch_hcr.py rewr
 void vcan_main(void) __attribute__((noreturn, used));
 void vcan_on_reply(void *self, const hcr::String *reply) __attribute__((used));
 }
+
+static_assert(VCAN_DEFAULT_NODE_ID == punder_can::node_ids::kVocalizer, "header.c default must be kVocalizer");
 
 namespace {
 
@@ -67,7 +70,7 @@ void loadConfig() {
     memset(&gConfig, 0, sizeof(gConfig));
     gConfig.magic = vcan::kConfigMagic;
     gConfig.layout = vcan::kConfigLayout;
-    gConfig.nodeId = 50;  // punder_can::node_ids::kVocalizer
+    gConfig.nodeId = punder_can::node_ids::kVocalizer;
     strcpy(gConfig.label, "vocalizer");
   }
 }

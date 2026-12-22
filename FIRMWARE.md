@@ -9,7 +9,8 @@ node.
 
 To the bus host (Amidala) the vocalizer looks like a DroidCANBridge with an HCR Vocalizer on its
 serial port: a serial bridge port (PunderCAN's `punderworks.serial`) with the HCR Vocalizer
-profile. Commands the host sends are run exactly as if they had arrived on a serial port, and
+profile (Amidala needs to accept node 50 as a bridge: see [Amidala](#amidala)). Commands the host
+sends are run exactly as if they had arrived on a serial port, and
 every reply HCR sends to its ports also goes to the host.
 
 **Status:** builds, tested natively and in an emulator against HCR v7. Not yet run on hardware
@@ -51,7 +52,7 @@ bootloader of ours, so updates go through the Teensy Loader over USB.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--node-id` | 50 | The CAN node ID: PunderCAN's `node_ids::kVocalizer`, reserved for the vocalizer. Change it only if a bus has two vocalizers. |
+| `--node-id` | 50 | The CAN node ID: PunderCAN's `node_ids::kVocalizer`, reserved for the vocalizer. Leave it at 50: a droid has exactly one vocalizer, either this one at node 50 or an HCR behind a DroidCANBridge (70–99), never both. The option is there for test benches. |
 | `--label` | `vocalizer` | The port's label (GetPortInfo), at most 32 printable ASCII characters. Amidala finds the vocalizer by it. |
 
 They are written into the image when it is patched. They can't go in HCR's `Config.txt`: v7
@@ -61,7 +62,9 @@ a NodeStatus warning.
 ### Amidala
 
 Set the HCR link to the CAN bridge and name the vocalizer's label, as for an HCR behind a
-DroidCANBridge: `hcrlink=2` and `hcrbridge=vocalizer`.
+DroidCANBridge: `hcrlink=2` and `hcrbridge=vocalizer`. This needs an Amidala that accepts node 50
+(`com.punderworks.vocalizercan`) as a one-port bridge. Until that lands in Amidala,
+`hcrbridge=vocalizer` won't resolve.
 
 ## How it works
 

@@ -43,7 +43,7 @@ CONFIG_MAGIC = 0x47464356
 CONFIG_LAYOUT = 1
 CONFIG = struct.Struct('<IBB2s33s3s')
 LABEL_MAX = 32
-VOCALIZER_NODE_ID = 50   # punder_can::node_ids::kVocalizer
+VOCALIZER_NODE_ID = 50   # punder_can::node_ids::kVocalizer (PunderCAN v0.12.0); src/version.h
 
 
 class PatchError(Exception):

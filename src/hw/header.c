@@ -32,10 +32,10 @@ extern char __blob_end[], __ram_start[], __ram_end[];
 void vcan_main(void);
 void vcan_reply_hook(void);
 
-/* Node 50 (punder_can::node_ids::kVocalizer) and label "vocalizer" until
+/* Node VCAN_DEFAULT_NODE_ID (punder_can::node_ids::kVocalizer) and label "vocalizer" until
  * patch_hcr.py writes the builder's own. */
 __attribute__((used, section(".rodata.vcan_config"))) const struct vcan_wrapper_config vcan_config = {
-    0x47464356u, 1, 50, {0, 0}, "vocalizer", {0, 0, 0}};
+    0x47464356u, 1, VCAN_DEFAULT_NODE_ID, {0, 0}, "vocalizer", {0, 0, 0}};
 
 __attribute__((used, section(".vcan_header"))) const struct vcan_blob_header vcan_header = {
     0x4E414356u,
