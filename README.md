@@ -26,3 +26,11 @@ ordered.
 Hardware is in [`PCB/`](PCB/) (see [PCB/README.md](PCB/README.md) for requirements, design
 decisions, the layout and the bench checklist). The KiCad project files keep the working name
 `VocalizerShield.*`.
+
+## Firmware
+
+The HCR vocalizer firmware has no CAN support. The Vocalizer CAN wrapper (in [`src/`](src/)) adds it:
+`scripts/firmware/patch_hcr.py` splices it into your copy of HCR's hex, and the vocalizer then
+joins the PunderWorks CAN bus as its own node (ID 50). Amidala drives it as it would an HCR behind a
+DroidCANBridge, once Amidala accepts node 50 as a bridge. HCR's serial ports, USB and I2C keep working. See [FIRMWARE.md](FIRMWARE.md) for
+building, flashing, how it works, and the bench checklist.

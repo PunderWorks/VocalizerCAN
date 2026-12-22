@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pcb: ${{ github.event_name != 'pull_request' || steps.filter.outputs.pcb == 'true' }}
+      firmware: ${{ github.event_name != 'pull_request' || steps.filter.outputs.firmware == 'true' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -31,6 +32,12 @@ jobs:
               - 'PCB/**'
               - 'ci/**'
               - 'manifest.kdl'
+              - '.github/workflows/ci.yml'
+            firmware:
+              - 'src/**'
+              - 'test/**'
+              - 'platformio.ini'
+              - 'scripts/firmware/**'
               - '.github/workflows/ci.yml'
 
   # ── Stackup hardware design ───────────────────────────────────────────────
@@ -123,6 +130,57 @@ jobs:
             --stackup ci/stackup/target/debug/vocalizershield-stackup-check \
             --plugin-dir stackup-tool/kicad-plugin
 
+  # ── Wrapper firmware ──────────────────────────────────────────────────────
+  # The CAN wrapper for the HCR vocalizer firmware (FIRMWARE.md): native unit
+  # tests of src/core (the framer against the original's framing, the bridge
+  # end to end on a simulated bus), the patcher's tests on a synthetic image,
+  # and the wrapper build. HCR's hex isn't in the repository, so patching the
+  # real image and scripts/firmware/check_patched.py run locally only.
+  firmware:
+    name: Firmware Tests + Build
+    needs: changes
+    if: needs.changes.outputs.firmware == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Cache PlatformIO
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.platformio/.cache
+            ~/.platformio/packages
+            ~/.platformio/platforms
+          key: ${{ runner.os }}-pio-${{ hashFiles('platformio.ini') }}
+          restore-keys: ${{ runner.os }}-pio-
+
+      - name: Install PlatformIO Core
+        run: pip install --upgrade platformio
+
+      - name: Native unit tests
+        run: pio test -e native
+
+      - name: Patcher tests
+        run: python3 -m unittest discover -s scripts/firmware -p 'test_*.py'
+
+      - name: Build the wrapper
+        run: pio run -e vocalizer
+
+      - name: Upload the wrapper
+        uses: actions/upload-artifact@v4
+        with:
+          name: vocalizer-can-wrapper
+          path: |
+            .pio/build/vocalizer/firmware.bin
+            .pio/build/vocalizer/firmware.elf
+            .pio/build/vocalizer/firmware.map
+
   # ── Single required check ─────────────────────────────────────────────────
   # The one status check to require on main. Jobs above may be skipped when a
   # PR doesn't touch their area; this job always runs and fails if any job
@@ -131,7 +189,7 @@ jobs:
   ci-result:
     name: CI Result
     if: always()
-    needs: [changes, stackup]
+    needs: [changes, stackup, firmware]
     runs-on: ubuntu-latest
 
     steps:

@@ -1,0 +1,51 @@
+{
+  "name": "hcr7",
+  "description": "Human Cyborg Relations R2-D2 Vocalizer v7 (R2D2Vocalizer7.hex)",
+  "sha256": "7cdda11856353cea7e2c00fb1acd810701005c611720aea080d3d8d01f30238c",
+  "layout": {
+    "itcm_load": "0x604becf4",
+    "itcm_size": "0x47b70",
+    "data_load": "0x60506a10",
+    "data_end": "0x2000b2c0",
+    "bss_end": "0x20010d40",
+    "image_end": "0x60512c00"
+  },
+  "vectors_ram": "0x2000b000",
+  "boot_data_length": { "address": "0x60001024", "expect": "0x512c00" },
+  "functions": {
+    "setup": "0x21250",
+    "loop": "0x24544",
+    "yield": "0x31bd8",
+    "token": "0x2009c"
+  },
+  "millis_count": {
+    "address": "0x20010c50",
+    "note": "systick_millis_count, read by micros() (0x3029c): milliseconds since start-up, wrapping at 2^32."
+  },
+  "hooks": {
+    "main": {
+      "address": "0x30400",
+      "expect": "08b5f0f725fff4f7",
+      "note": "main(): push {r3, lr}; bl setup; bl loop ... Replaced whole: it is entered once and never resumed."
+    },
+    "reply": {
+      "address": "0x1f6cc",
+      "expect": "4a687f2af0b50d46",
+      "note": "Reply sender (this, const std::string *): ldr r2, [r1, #4]; cmp r2, #0x7f; push {r4-r7, lr}; mov r5, r1. All four run unchanged from the trampoline; the flags of the cmp reach the bhi at 0x1f6d6."
+    }
+  },
+  "heap_end": {
+    "address": "0x30a54",
+    "expect": "0x20280000",
+    "heap_start": "0x202052c0",
+    "note": "_sbrk's limit (literal of 0x30a28). Lowered so the top of OCRAM is the wrapper's."
+  },
+  "usb_port": {
+    "note": "The USB serial block at the start of loop(), driven by the framing golden generator.",
+    "enabled": "0x2000ea68",
+    "next_port_enabled": "0x2000ea6c",
+    "available": "0x319f8",
+    "read": "0x31a80",
+    "digital_write": "0x30368"
+  }
+}

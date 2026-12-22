@@ -22,6 +22,12 @@ before changing the hardware, and add to it rather than re-deciding something al
 - `standoff/` — 3D-printable mounting standoff: STL, STEP and the Fusion source (`.f3d`). See its
   README; update it if the board outline or mounting holes move.
 - `ci/` — the Cargo-locked Stackup CLI (`ci/stackup/`) and the PCB sync check (`check_pcb_sync.py`).
+- `src/`, `test/`, `platformio.ini` — the CAN wrapper firmware for HCR's closed vocalizer firmware
+  (see [FIRMWARE.md](FIRMWARE.md)): `src/core/` is plain C++ tested natively (`pio test -e native`),
+  `src/hw/` the Teensy side, `src/main.cpp` wires them.
+- `scripts/firmware/` — the HCR patcher (`patch_hcr.py`), one profile per HCR build (`profiles/`),
+  the build's PlatformIO script, and two local checks that need HCR's hex (`hcr_framing_golden.py`,
+  `check_patched.py`). HCR's hex and patched images are never committed.
 - `scripts/pcb/` — KiCad scripts: the first placement (`place.py`, superseded by hand edits: don't
   rerun it), the copper pours (`pours.py`) and the silkscreen labels (`silkscreen.py`).
 - `scripts/spice/` — ngspice simulations (harness copied from the `pcb-design` skill): the
