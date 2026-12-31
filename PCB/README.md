@@ -25,12 +25,12 @@ the board closed:
 Commit the synced PCB with the KDL. CI fails if syncing would change the committed PCB. The sync
 copies library 3D models into `stackup.3dshapes/` (git-ignored; every sync recreates it).
 
-Status (2026-11-17): design checked (73 parts, 46 nets; 0 errors, 0 warnings, 0 notes); 80 x
-47.25 mm outline, all parts placed (rearranged by hand from `scripts/pcb/place.py`'s first pass),
-four layers with GND and +3V3 planes; routed, DRC clean (all severities, zones refilled: 0
-violations, 0 unconnected); PCB sync clean. Fab files generated; not yet ordered. Of the 73 parts,
-52 are SMD for the assembler, 12 are through-hole and hand-soldered, 5 are loose (shunts, Teensy
-headers) and 4 are mounting holes.
+Status (2026-12-31): V1.0 made and assembled; design checked (73 parts, 46 nets; 0 errors, 0
+warnings, 0 notes); 80 x 47.25 mm outline, all parts placed (rearranged by hand from
+`scripts/pcb/place.py`'s first pass), four layers with GND and +3V3 planes; routed, DRC clean (all
+severities, zones refilled: 0 violations, 0 unconnected); PCB sync clean. Fab files generated. Of
+the 73 parts, 52 are SMD for the assembler, 12 are through-hole and hand-soldered, 5 are loose
+(shunts, Teensy headers) and 4 are mounting holes.
 
 **Fab files** are in [`production/`](production/): Gerbers + job file (4 layers, 1.6 mm, ENIG) and
 PTH/NPTH drills with maps in `production/gerbers/`; the full purchasing BOM (`stackup bom`,
